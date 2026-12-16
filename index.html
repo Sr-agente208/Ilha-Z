@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--sa:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
-html,body{margin:0;height:100%;background:#111;overflow:hidden;touch-action:none;font:13px monospace;color:#fff;-webkit-user-select:none;user-select:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+html,body{margin:0;height:100dvh;width:100dvw;position:fixed;inset:0;background:#111;overflow:hidden;touch-action:none;font:13px monospace;color:#fff;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;inset:0;width:100dvw;height:100dvh;image-rendering:pixelated}
 .b{position:absolute;border:2px solid #fffa;background:#0007;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold 11px monospace;text-align:center}
 .b.r{background:#c22b;border-color:#f88}
 #jz{position:absolute;left:0;top:0;width:50%;height:100%}
@@ -79,7 +79,7 @@ button.on{background:#557}button.no{opacity:.4}
 <script>
 const $=i=>document.getElementById(i),cv=$('g'),cx=cv.getContext('2d'),dk=document.createElement('canvas'),dx=dk.getContext('2d'),pc=$('pv').getContext('2d');
 let CW,CH,S;function rs(){S=Math.max(2,innerHeight/170|0);CW=Math.ceil(innerWidth/S);CH=Math.ceil(innerHeight/S);cv.width=dk.width=CW;cv.height=dk.height=CH}
-addEventListener('resize',rs);rs();
+addEventListener('resize',rs);addEventListener('orientationchange',()=>setTimeout(rs,50));if(window.visualViewport)visualViewport.addEventListener('resize',rs);rs();function fs(){if(!document.fullscreenElement&&innerWidth>innerHeight){try{document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}}addEventListener('pointerdown',fs);addEventListener('orientationchange',()=>setTimeout(fs,300));
 const N=200,T=16,M=[],B=[],PL=[],Z=[],BU=[],CR=[];
 const SK=['#f1c27d','#c68642','#8d5524'],HA=['#2b1b0e','#c9a227','#b0301f','#999'],SH=['#3a6ea5','#b33','#3a9a4a','#ddd','#c7a'],PA=['#334','#553','#222'];
 const SL=['Cabeça','Rosto','Torso','Pernas','Pés','Mãos','Colete'];
